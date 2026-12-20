@@ -70,12 +70,7 @@ client.on(Events.InteractionCreate, async (interaction: Interaction) => {
     const command = commands[routingKey];
     const execute = command?.execute;
 
-    if (execute === undefined) {
-      await interaction.reply({
-        flags: ["Ephemeral"],
-        content: "A command with that name does not exist!",
-      });
-    } else {
+    if (execute !== undefined) {
       await execute(interaction, prisma);
     }
 
